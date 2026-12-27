@@ -29,14 +29,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style></head><body>
 <style>
 header{position:relative;background:linear-gradient(var(--ceu),var(--ceu2));overflow:hidden;min-height:410px;padding-top:env(safe-area-inset-top,0px)}
-header>svg{position:absolute;inset:0;width:100%;height:100%}header .w{position:relative;padding-top:18px}
+header>svg{position:absolute;left:0;bottom:0;width:100%;height:410px}header.p>svg{height:100%}header .w{position:relative;padding-top:18px}
 header h1{font-size:clamp(36px,7vw,52px);line-height:1;max-width:9em;margin-top:16px}
-#mantra{font:600 28px/1.15 Caveat,cursive;max-width:440px;margin-top:8px}
-.quem{display:inline-flex;gap:2px;background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:24px;padding:3px}.quem button{padding:0 16px;min-height:40px;font-weight:700}.quem [aria-pressed=true]{background:var(--berry);color:var(--on)}
+#mantra{font:600 28px/1.15 Caveat,cursive;max-width:440px;margin-top:8px}#topo{padding-bottom:176px}
+.quem{display:inline-flex;gap:2px;background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:24px;padding:3px}.quem{max-width:100%}.quem button{padding:0 14px;min-height:42px;font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}.quem svg{width:15px;height:15px;opacity:.75}.quem [aria-pressed=true]{background:var(--berry);color:var(--on)}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav a{flex:1;max-width:150px;display:grid;justify-items:center;gap:1px;padding:6px 2px;border-radius:16px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:700}nav a[aria-current]{background:var(--rosa);color:var(--ink)}
 header.p{min-height:190px}header.p h1{font-size:28px;margin-top:12px}header.p #topo{display:none}
 #aviso{margin-top:16px;background:var(--sol);border-radius:14px;padding:12px 16px}#aviso:empty{display:none}
+.cartao{margin-top:20px;background:var(--sol);border-radius:18px;padding:14px 18px 6px}.cartao .lk{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;margin-right:12px}.cartao input{position:absolute;opacity:0;width:1px;height:1px}
+.fech{display:block;background:var(--card);border-radius:22px;padding:28px 22px;margin:22px auto 0;max-width:460px;text-align:center}.fech>svg{width:34px;height:34px;color:var(--berry)}.fech .pri{margin-top:18px}.fech label{display:block;font-weight:700;font-size:14px;text-align:left;margin:18px 0 4px}.fech input{width:100%}.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 <header>
 <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -48,7 +50,7 @@ header.p{min-height:190px}header.p h1{font-size:28px;margin-top:12px}header.p #t
 <g fill="var(--g2)" transform="translate(978 388) scale(.84)"><path d="M-44 0C-54-58-30-96 0-98 30-96 54-58 44 0Z"/><path d="M-31-112-29-152-8-140H8L29-152 31-112A31 30 0 0 1-31-112Z" transform="rotate(-9 0 -100)"/><path d="M-34-8C-68 0-60 24-42 26" fill="none" stroke="var(--g2)" stroke-width="12" stroke-linecap="round"/><path d="M-9-80q9 6 18 0M-12-64q12 7 24 0M-13-48q13 7 26 0" fill="none" stroke="var(--g1)" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></g>
 <g fill="var(--g3)" transform="translate(1086 388) scale(.93)"><path d="M-44 0C-54-58-30-96 0-98 30-96 54-58 44 0Z"/><path d="M-31-112-29-152-8-140H8L29-152 31-112A31 30 0 0 1-31-112Z" transform="rotate(7 0 -100)"/><path d="M34-8C70-4 74-40 60-52" fill="none" stroke="var(--g3)" stroke-width="11" stroke-linecap="round"/></g>
 </svg>
-<div class="w"><div class="quem" hidden id="quem" role="group" aria-label="Quem está escrevendo"></div>
+<div class="w"><div class="quem" hidden id="quem" role="group" aria-label="Espaço"></div>
 <h1>Quadro dos sonhos 2027</h1><div id="topo" hidden></div></div>
 </header>
 <nav aria-label="Páginas" id="nav" hidden></nav>
@@ -85,6 +87,6 @@ input[type=range]{width:100%;accent-color:var(--berry);min-height:36px}
 <form id="fmail"><label for="l-email">E-mail</label><input type="email" id="l-email" autocomplete="email" required><label for="l-pass">Senha</label><input type="password" id="l-pass" autocomplete="current-password" minlength="6" required><button class="pri">Entrar</button><p style="text-align:center"><button type="button" class="lk" id="l-new">Criar conta</button><button type="button" class="lk" id="l-reset">Esqueci a senha</button></p></form></div>
 <div id="conf" hidden><button class="pri" id="v-ok">Já confirmei</button><button class="lk" id="v-again">Reenviar e-mail</button></div><button class="lk" id="sair2" hidden>Entrar com outra conta</button></section>
 <main id="m" inert></main>
-<footer id="pe" hidden><span id="conta"></span><button class="lk" id="instalar" hidden>Instalar app</button><button class="lk" id="sair">Sair</button></footer></div>
+<footer id="pe" hidden><span id="conta"></span><button class="lk" id="instalar" hidden>Instalar app</button><button class="lk" data-a="perfil">Mudar meu nome</button><button class="lk" id="sair">Sair</button></footer></div>
 <div id="toast" role="status"><span></span><button hidden></button></div>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js?v=2"></script></body></html>
