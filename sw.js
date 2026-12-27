@@ -1,4 +1,4 @@
-const V='sonhos-v2',SHELL=['./','index.html','app.js?v=2','firebase.js','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const V='sonhos-v3',SHELL=['./','index.html','app.js?v=3','firebase.js','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>skipWaiting())));
 // só apaga versões antigas deste app: outros apps do mesmo endereço têm os próprios caches
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sonhos-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
